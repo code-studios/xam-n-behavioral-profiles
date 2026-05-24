@@ -1,0 +1,87 @@
+{
+  "dataset_name": "XAM-N Weaving Section Vehicle Behavioral Profiles",
+  "site": "XAM-N Urban Expressway Weaving Section, Nanjing, China",
+  "section_length_m": 140,
+  "lanes": 10,
+  "streams": {
+    "A": "North/Downstream (lanes 1-5)",
+    "B": "South/Upstream (lanes 6-10)"
+  },
+  "collection_method": "UAV drone, 200m altitude, 30-60 fps",
+  "collection_date": "I'm not certain of exact collection dates — verify from UTE dataset documentation",
+  "samples": {
+    "D5": {
+      "condition": "free_flow",
+      "n_vehicles": 860,
+      "duration_s": 266.5
+    },
+    "D6": {
+      "condition": "rush_hour",
+      "n_vehicles": 852,
+      "duration_s": 329.4
+    }
+  },
+  "model": {
+    "type": "Mixed Logit with Heterogeneity in Means (ML-HM)",
+    "estimated_with": "Biogeme 3.x",
+    "n_observations": 20703,
+    "n_LC_events": 1240,
+    "key_finding": "D_TL_TRAF = -0.168 (p=0.010): rush-hour drivers accept ~16.8% smaller target-lane gaps"
+  },
+  "behavioral_classes": {
+    "low_risk_discretionary": "Free-flow, non-weaving vehicle, low risk score",
+    "high_risk_discretionary": "Rush-hour, non-weaving vehicle, elevated risk",
+    "weaving_standard": "Weaving vehicle (ramp entry/exit), standard risk",
+    "weaving_aggressive": "Weaving vehicle, high risk (small gap, high DRAC)"
+  },
+  "class_counts": {
+    "weaving_standard": 523,
+    "low_risk_discretionary": 517,
+    "high_risk_discretionary": 672
+  },
+  "total_vehicles": 1712,
+  "vehicles_with_LC": 849,
+  "total_LC_events": 1240,
+  "schema_version": "1.0",
+  "generated_at": "2026-05-23T14:44:05.608158",
+  "contact": "Eni Solomon Laughter — Chang'an University",
+  "license": "MIT",
+  "citation": "Laughter, E. S. (2025). What Mixed Logit Reveals About Driver Lane-Change Behavior — and What It Means for Autonomous Vehicles. Chang'an University.",
+  "fields": {
+    "vehicle_id": "Unique ID: {D5|D6}_{global_id}",
+    "dataset": "Source sample: D5 or D6",
+    "traffic_state": "0 = free flow, 1 = rush hour",
+    "traffic_condition": "Human-readable traffic state",
+    "stream": "A = North/Downstream, B = South/Upstream",
+    "lanes_used": "Sorted list of lane IDs visited",
+    "is_weaving": "True if vehicle traverses ramp + weaving neighbor lane",
+    "n_lc_events": "Total detected lane-change events",
+    "made_lc": "True if at least one LC event detected",
+    "dominant_behavioral_class": "Most common behavioral class across LC events",
+    "mean_risk_score": "Mean composite risk score [0,1] across LC events",
+    "mean_prob_LC": "Mean predicted P(LC=1) across LC events",
+    "mean_speed_ms": "Mean speed across all observations (m/s)",
+    "mean_gap_TL_m": "Mean target-lane leader gap across all observations (m)",
+    "mean_DRAC_ms2": "Mean DRAC across all observations (m/s²)",
+    "model_used": "Model used to compute prob_LC",
+    "lc_events": {
+      "time_s": "Time of lane-change initiation (s from recording start)",
+      "from_lane": "Lane ID before the change",
+      "to_lane": "Lane ID after the change",
+      "lc_direction": "left or right",
+      "is_weaving_move": "True if this specific move is a weaving maneuver",
+      "speed_ms": "Subject speed at LC moment (m/s)",
+      "accel_ms2": "Subject acceleration at LC moment (m/s²)",
+      "gap_TL_m": "Bumper-to-bumper gap to target-lane leader (m)",
+      "gap_CL_m": "Bumper-to-bumper gap to current-lane leader (m)",
+      "delta_V_TL_ms": "Speed difference: subject minus TL leader (m/s)",
+      "DRAC_ms2": "Deceleration rate to avoid collision with TL leader (m/s²)",
+      "TTC_s": "Time to collision with TL leader (s, capped at 30)",
+      "lateral_disp_m": "Lateral displacement from lane center at LC moment (m)",
+      "long_position_m": "Longitudinal position in weaving section (m)",
+      "prob_LC": "Predicted P(LC=1) from ML-HM model",
+      "risk_score": "Composite risk score [0,1]",
+      "behavioral_class": "Behavioral class at this event"
+    }
+  }
+}
